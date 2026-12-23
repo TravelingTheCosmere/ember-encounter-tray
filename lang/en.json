@@ -36,7 +36,9 @@
       "Ping": "Ping",
       "OpenSheet": "Open actor sheet",
       "DefenseShort": "DEF",
-      "NeedOwner": "You cannot roll for that actor."
+      "NeedOwner": "You cannot roll for that actor.",
+      "EmptyGM": "No party members or encounter yet: add heroes to the Party actor or create an encounter",
+      "EmptyPlayer": "No party members to show yet."
     },
     "Resource": {
       "Health": "Health",

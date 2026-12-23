@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildTrayModel, trayAvoidsDock } from "../scripts/party/tray-data.mjs";
-import { liveSkillChoices } from "../scripts/crucible/snapshot.mjs";
+import { liveSkillChoices, partyMembers } from "../scripts/crucible/snapshot.mjs";
 import { resolvePartyActor, partyTokenControlled } from "../scripts/party/party.mjs";
 
 function hero(id, name, health, morale) {
@@ -50,7 +50,10 @@ test("GM tray lists party heroes and encounter combatants once", () => {
 test("players see a read-only strip for their own party only", () => {
   const ally = hero("hero-1", "Party Hero", 12, 9);
   const hidden = buildTrayModel({ party: null, isGM: false, userOwnsParty: false });
-  assert.equal(hidden.visible, false);
+  assert.equal(hidden.visible, true);
+  assert.equal(hidden.empty, true);
+  assert.equal(hidden.rows.length, 0);
+  assert.equal(hidden.emptyKey, "EET.Tray.EmptyPlayer");
   const model = buildTrayModel({
     party: { id: "party-1", type: "group", system: { members: [ally] } },
     combat: { combatants: [{ actor: { ...hero("foe-1", "Encounter Foe", 8, 6), type: "adversary" } }] },
@@ -60,6 +63,19 @@ test("players see a read-only strip for their own party only", () => {
   assert.equal(model.readOnly, true);
   assert.equal(model.rows.length, 1);
   assert.equal(model.rows[0].canControl, false);
+});
+
+test("empty GM tray stays visible with the empty-state message", () => {
+  const model = buildTrayModel({
+    party: { id: "party-1", name: "Party", type: "group", system: { members: [], actors: new Set() } },
+    combat: null,
+    isGM: true
+  });
+  assert.equal(model.visible, true);
+  assert.equal(model.empty, true);
+  assert.equal(model.gm, true);
+  assert.equal(model.rows.length, 0);
+  assert.equal(model.emptyKey, "EET.Tray.EmptyGM");
 });
 
 test("tray placement stays clear of the dock at each placement and scale", () => {
@@ -108,6 +124,7 @@ test("skill choices come from live config and party actors", () => {
 test("party resolution keeps a controlled group token", () => {
   globalThis.ember = undefined;
   globalThis.crucible = {};
+  globalThis.game = { actors: { get: () => null }, settings: { get: () => null }, crucible: null, modules: { get: () => null } };
   globalThis.canvas = {
     tokens: {
       controlled: [{ actor: { id: "party-1", type: "group", name: "Party" } }]
@@ -116,4 +133,43 @@ test("party resolution keeps a controlled group token", () => {
   assert.equal(partyTokenControlled(), true);
   assert.equal(resolvePartyActor()?.id, "party-1");
   globalThis.canvas = { tokens: { controlled: [] } };
+});
+
+test("party membership reads Crucible system.members actorIds and system.actors", () => {
+  const ally = hero("hero-1", "Party Hero", 12, 9);
+  globalThis.game = {
+    actors: {
+      get: (id) => (id === "hero-1" ? ally : null)
+    }
+  };
+  const fromMembers = partyMembers({
+    id: "party-1",
+    type: "group",
+    system: { members: [{ actorId: "hero-1", quantity: 1 }] }
+  });
+  assert.equal(fromMembers[0].id, "hero-1");
+  const fromActors = partyMembers({
+    id: "party-1",
+    type: "group",
+    system: { members: [], actors: new Set([ally]) }
+  });
+  assert.equal(fromActors[0].id, "hero-1");
+});
+
+test("world Party group actor is used when Crucible party is unset", () => {
+  const party = { id: "party-1", name: "Party", type: "group", system: { members: [] } };
+  globalThis.ember = undefined;
+  globalThis.crucible = {};
+  globalThis.canvas = { tokens: { controlled: [] } };
+  globalThis.game = {
+    crucible: {},
+    settings: { get: () => null },
+    modules: { get: () => null },
+    actors: {
+      get: (id) => (id === "party-1" ? party : null),
+      contents: [party],
+      [Symbol.iterator]: function* iterator() { yield party; }
+    }
+  };
+  assert.equal(resolvePartyActor()?.id, "party-1");
 });

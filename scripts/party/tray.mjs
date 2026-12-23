@@ -71,9 +71,11 @@ export class EncounterTray extends HandlebarsApplicationMixin(ApplicationV2) {
     this.element.style.right = `${box.right}px`;
     this.element.style.maxHeight = `${box.maxHeight}px`;
     this.element.style.left = box.leftReserve ? `${box.leftReserve}px` : "";
-    this.element.hidden = !context.visible || !isTrayVisible();
+    this.element.hidden = !isTrayVisible();
     this.element.classList.toggle("is-collapsed", Boolean(context.collapsed));
     this.element.classList.toggle("is-readonly", Boolean(context.readOnly));
+    this.element.classList.toggle("is-empty", Boolean(context.empty));
+    this.element.dataset.visible = isTrayVisible() ? "true" : "false";
   }
 
   static #onToggle() {
@@ -151,13 +153,18 @@ export async function refreshTray() {
   await tray.render();
 }
 
-export async function toggleTrayVisibility() {
-  const next = !isTrayVisible();
+export async function setTrayShown(visible) {
+  const next = Boolean(visible);
   await setTrayVisible(next);
   if (!isTrayEnabled()) return next;
   if (next) await renderTray();
   else await refreshTray();
+  globalThis.ui?.controls?.render?.();
   return next;
+}
+
+export async function toggleTrayVisibility() {
+  return setTrayShown(!isTrayVisible());
 }
 
 export function trayShouldStayMounted() {

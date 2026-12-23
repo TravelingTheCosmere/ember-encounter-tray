@@ -7,13 +7,14 @@ const lang = JSON.parse(readFileSync(new URL("../lang/en.json", import.meta.url)
 const license = readFileSync(new URL("../LICENSE", import.meta.url), "utf8");
 const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
 
-test("module.json has the required Foundry v13 identity", () => {
+test("module.json has the required Foundry v14 identity", () => {
   assert.equal(manifest.id, "ember-encounter-tray");
   assert.equal(manifest.title, "Ember Encounter Tray");
-  assert.equal(manifest.version, "0.1.0");
-  assert.equal(manifest.compatibility.minimum, "13");
-  assert.equal(manifest.compatibility.verified, "13");
+  assert.equal(manifest.version, "0.1.1");
+  assert.equal(manifest.compatibility.minimum, "14.371");
+  assert.equal(manifest.compatibility.verified, "14");
   assert.equal(manifest.relationships.systems[0].id, "crucible");
+  assert.equal(manifest.relationships.systems[0].compatibility.minimum, "0.12.0");
   assert.equal(
     manifest.manifest,
     "https://github.com/TravelingTheCosmere/ember-encounter-tray/releases/latest/download/module.json"
@@ -44,6 +45,11 @@ test("lang/en.json covers tray settings, controls, and actions", () => {
   assert.equal(typeof lang.EET.Keybinding.Toggle.Name, "string");
   assert.equal(typeof lang.EET.Tray.Title, "string");
   assert.equal(typeof lang.EET.Party.GroupRecover, "string");
+  assert.equal(
+    lang.EET.Tray.EmptyGM,
+    "No party members or encounter yet: add heroes to the Party actor or create an encounter"
+  );
+  assert.equal(typeof lang.EET.Tray.EmptyPlayer, "string");
 });
 
 test("player-facing files stay generic", () => {

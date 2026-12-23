@@ -1,7 +1,7 @@
 import { MODULE_ID, SYSTEM_ID, TEMPLATE_ROOT } from "./const.mjs";
 import { bindGroupPrompts } from "./party/actions.mjs";
-import { closeTray, refreshTray, renderTray, toggleTrayVisibility } from "./party/tray.mjs";
-import { isTrayEnabled, registerSettings } from "./settings.mjs";
+import { closeTray, refreshTray, renderTray, setTrayShown, toggleTrayVisibility } from "./party/tray.mjs";
+import { isTrayEnabled, isTrayVisible, registerSettings } from "./settings.mjs";
 
 let refreshTimer = null;
 
@@ -22,31 +22,35 @@ async function syncTray() {
   }
 }
 
+function sceneToolOrder(tools) {
+  if (!tools) return 0;
+  if (Array.isArray(tools)) return tools.length;
+  return Object.keys(tools).length;
+}
+
 function addSceneControl(controls) {
+  const group = Array.isArray(controls)
+    ? controls.find((entry) => entry.name === "token" || entry.name === "tokens")
+    : (controls?.tokens ?? controls?.token);
+  if (!group) return;
+  group.tools = group.tools ?? (Array.isArray(controls) ? [] : {});
   const tool = {
     name: MODULE_ID,
     title: "EET.Control.Toggle",
     icon: "fa-solid fa-users",
-    button: true,
+    order: sceneToolOrder(group.tools),
+    toggle: true,
+    active: isTrayVisible(),
     visible: true,
-    onChange: () => {
-      toggleTrayVisibility();
+    onChange: (_event, active) => {
+      setTrayShown(active);
     }
   };
 
-  if (Array.isArray(controls)) {
-    const tokens = controls.find((entry) => entry.name === "token" || entry.name === "tokens");
-    if (!tokens) return;
-    tokens.tools = tokens.tools ?? [];
-    if (!tokens.tools.some((entry) => entry.name === MODULE_ID)) tokens.tools.push(tool);
-    return;
-  }
-
-  const group = controls?.tokens ?? controls?.token;
-  if (!group) return;
-  group.tools = group.tools ?? {};
   if (Array.isArray(group.tools)) {
-    if (!group.tools.some((entry) => entry.name === MODULE_ID)) group.tools.push(tool);
+    const index = group.tools.findIndex((entry) => entry.name === MODULE_ID);
+    if (index >= 0) group.tools[index] = tool;
+    else group.tools.push(tool);
     return;
   }
   group.tools[MODULE_ID] = tool;

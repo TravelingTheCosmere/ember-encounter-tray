@@ -65,7 +65,7 @@ function installFoundryStubs() {
   };
   globalThis.CONFIG = { statusEffects: [] };
   globalThis.canvas = { tokens: { controlled: [] } };
-  globalThis.ui = { notifications: { info() {}, warn() {} }, chat: null };
+  globalThis.ui = { notifications: { info() {}, warn() {} }, chat: null, controls: { render() {} } };
 }
 
 test("every named import resolves to an export in the target module", () => {
