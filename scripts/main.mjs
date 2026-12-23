@@ -1,4 +1,4 @@
-import { MODULE_ID, SYSTEM_ID, TEMPLATE_ROOT } from "./const.mjs";
+import { MODULE_ID, SYSTEM_ID, TRAY_TEMPLATE } from "./const.mjs";
 import { bindGroupPrompts } from "./party/actions.mjs";
 import { closeTray, refreshTray, renderTray, setTrayShown, toggleTrayVisibility } from "./party/tray.mjs";
 import { isTrayEnabled, isTrayVisible, registerSettings } from "./settings.mjs";
@@ -83,7 +83,7 @@ Hooks.once("init", () => {
   registerSettings({ onTrayChange: () => syncTray() });
   registerKeybinding();
   foundry.applications.handlebars.loadTemplates([
-    `${TEMPLATE_ROOT}/party/tray.hbs`
+    TRAY_TEMPLATE
   ]);
   registerApi();
 });

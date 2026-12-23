@@ -1,6 +1,7 @@
 export const MODULE_ID = "ember-encounter-tray";
 export const SYSTEM_ID = "crucible";
 export const TEMPLATE_ROOT = `modules/${MODULE_ID}/templates`;
+export const TRAY_TEMPLATE = `${TEMPLATE_ROOT}/party/tray.hbs`;
 export const TOOLKIT_ID = "ember-crucible-toolkit";
 
 export const SETTINGS = {

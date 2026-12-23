@@ -10,7 +10,7 @@ const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
 test("module.json has the required Foundry v14 identity", () => {
   assert.equal(manifest.id, "ember-encounter-tray");
   assert.equal(manifest.title, "Ember Encounter Tray");
-  assert.equal(manifest.version, "0.1.1");
+  assert.equal(manifest.version, "0.1.2");
   assert.equal(manifest.compatibility.minimum, "14.371");
   assert.equal(manifest.compatibility.verified, "14");
   assert.equal(manifest.relationships.systems[0].id, "crucible");
