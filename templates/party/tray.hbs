@@ -1,0 +1,55 @@
+<header class="eet-tray-head">
+  <h2>{{#if gm}}{{localize "EET.Tray.Title"}}{{else}}{{localize "EET.Tray.Party"}}{{/if}}</h2>
+  <button type="button" data-action="toggleTray" data-tooltip="{{localize 'EET.Tray.Toggle'}}" title="{{localize 'EET.Tray.Toggle'}}" aria-expanded="{{#if collapsed}}false{{else}}true{{/if}}">
+    <i class="fa-solid {{#if collapsed}}fa-chevron-down{{else}}fa-chevron-up{{/if}}"></i>
+  </button>
+</header>
+{{#unless collapsed}}
+{{#if gm}}
+<div class="eet-tray-gm">
+  <button type="button" data-action="groupRecover" data-tooltip="{{localize 'EET.Party.GroupRecover'}}" title="{{localize 'EET.Party.GroupRecover'}}">{{localize "EET.Party.GroupRecover"}}</button>
+  <button type="button" data-action="groupRest" data-tooltip="{{localize 'EET.Party.GroupRest'}}" title="{{localize 'EET.Party.GroupRest'}}">{{localize "EET.Party.GroupRest"}}</button>
+  <label>{{localize "EET.Tray.Skill"}}
+    <select name="traySkill">
+      {{#each skills}}
+      <option value="{{this.id}}" {{#if @first}}selected{{/if}}>{{this.label}}</option>
+      {{/each}}
+    </select>
+  </label>
+  <label>{{localize "EET.Tray.Save"}}
+    <select name="traySave">
+      {{#each saves}}
+      <option value="{{this.id}}">{{localize this.label}}</option>
+      {{/each}}
+    </select>
+  </label>
+  <label>{{localize "EET.Tray.DC"}} <input name="trayDc" type="number" value="15"></label>
+  <button type="button" data-action="groupSkill" data-tooltip="{{localize 'EET.Tray.RequestSkill'}}" title="{{localize 'EET.Tray.RequestSkill'}}">{{localize "EET.Tray.RequestSkill"}}</button>
+  <button type="button" data-action="groupSave" data-tooltip="{{localize 'EET.Tray.RequestSave'}}" title="{{localize 'EET.Tray.RequestSave'}}">{{localize "EET.Tray.RequestSave"}}</button>
+</div>
+{{/if}}
+<ul class="eet-tray-rows">
+  {{#each rows}}
+  <li class="eet-tray-row">
+    <img src="{{this.img}}" alt="" data-fallback="{{this.imgFallback}}" onerror="this.onerror=null;this.src=this.dataset.fallback;">
+    <div class="eet-tray-meta">
+      <strong>{{this.name}}</strong>
+      <span class="eet-tray-bar health" style="--fill: {{this.health.pct}}%">{{localize "EET.Resource.Health"}} {{this.health.value}}/{{this.health.max}}</span>
+      <span class="eet-tray-bar morale" style="--fill: {{this.morale.pct}}%">{{localize "EET.Resource.Morale"}} {{this.morale.value}}/{{this.morale.max}}</span>
+      <span>{{localize "EET.Tray.DefenseShort"}} {{this.defense}}</span>
+      <span>{{this.saves.fortitude}} / {{this.saves.reflex}} / {{this.saves.willpower}}</span>
+      {{#if this.conditions.length}}
+      <span class="eet-tray-conditions">{{#each this.conditions}}{{this.name}} {{/each}}</span>
+      {{/if}}
+    </div>
+    {{#if this.canControl}}
+    <div class="eet-tray-actions">
+      <button type="button" data-action="targetActor" data-actor-id="{{this.id}}" data-tooltip="{{localize 'EET.Tray.Target'}}" title="{{localize 'EET.Tray.Target'}}"><i class="fa-solid fa-crosshairs"></i></button>
+      <button type="button" data-action="pingActor" data-actor-id="{{this.id}}" data-tooltip="{{localize 'EET.Tray.Ping'}}" title="{{localize 'EET.Tray.Ping'}}"><i class="fa-solid fa-bullseye"></i></button>
+      <button type="button" data-action="openActor" data-actor-id="{{this.id}}" data-tooltip="{{localize 'EET.Tray.OpenSheet'}}" title="{{localize 'EET.Tray.OpenSheet'}}"><i class="fa-solid fa-address-card"></i></button>
+    </div>
+    {{/if}}
+  </li>
+  {{/each}}
+</ul>
+{{/unless}}
