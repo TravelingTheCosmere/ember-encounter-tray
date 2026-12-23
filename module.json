@@ -2,7 +2,7 @@
   "id": "ember-encounter-tray",
   "title": "Ember Encounter Tray",
   "description": "Party and Encounter Tray for Crucible and Ember. GM encounter rows, player party strip, group checks, Recover, and Rest.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "compatibility": {
     "minimum": "14.371",
     "verified": "14"

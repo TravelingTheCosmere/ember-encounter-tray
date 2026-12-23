@@ -12,6 +12,32 @@ function combatantsOf(combat) {
   return [];
 }
 
+function collectionValues(collection) {
+  if (!collection) return [];
+  if (Array.isArray(collection)) return collection;
+  if (Array.isArray(collection.contents)) return collection.contents;
+  if (typeof collection[Symbol.iterator] === "function") return [...collection];
+  return [];
+}
+
+export function resolveActiveCombat(foundryGame = globalThis.game) {
+  if (foundryGame?.combat) return foundryGame.combat;
+  const combats = foundryGame?.combats;
+  if (combats?.active) return combats.active;
+  const viewed = collectionValues(combats).find((combat) => combat?.started || combat?.active);
+  return viewed ?? collectionValues(combats)[0] ?? null;
+}
+
+export function actorFromCombatant(combatant, actors = globalThis.game?.actors) {
+  if (combatant?.actor && combatant.actor.type !== "group") return combatant.actor;
+  const actorId = combatant?.actorId ?? combatant?.actor?.id ?? combatant?.actor?._id;
+  if (actorId && typeof actors?.get === "function") {
+    const actor = actors.get(actorId);
+    if (actor) return actor;
+  }
+  return combatant?.actor ?? null;
+}
+
 function rowFor(actor, { source, isGM }) {
   if (!actor || actor.type === "group") return null;
   const snapshot = snapshotActor(actor);
@@ -54,7 +80,7 @@ export function buildTrayModel({
       rows.push(row);
     }
     for (const combatant of combatantsOf(combat)) {
-      const actor = combatant?.actor;
+      const actor = actorFromCombatant(combatant);
       const row = rowFor(actor, { source: "combat", isGM });
       if (!row || seen.has(row.id)) continue;
       seen.add(row.id);

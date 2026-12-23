@@ -43,7 +43,7 @@ npm test
 npm run package
 ```
 
-Tests cover tray rows, GM and player permissions, dock clearance, the manifest, and zip packaging.
+Tests cover tray rows, GM and player permissions, ApplicationV2 part rendering, dock clearance, the manifest, and zip packaging.
 
 ## Credits
 

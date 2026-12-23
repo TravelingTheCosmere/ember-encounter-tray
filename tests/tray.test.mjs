@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildTrayModel, trayAvoidsDock } from "../scripts/party/tray-data.mjs";
+import { actorFromCombatant, buildTrayModel, resolveActiveCombat, trayAvoidsDock } from "../scripts/party/tray-data.mjs";
 import { liveSkillChoices, partyMembers } from "../scripts/crucible/snapshot.mjs";
 import { resolvePartyActor, partyTokenControlled } from "../scripts/party/party.mjs";
 
@@ -154,6 +154,20 @@ test("party membership reads Crucible system.members actorIds and system.actors"
     system: { members: [], actors: new Set([ally]) }
   });
   assert.equal(fromActors[0].id, "hero-1");
+});
+
+test("GM tray lists combatants by actorId when the canvas scene is missing", () => {
+  const foe = { ...hero("foe-1", "Encounter Foe", 8, 6), type: "adversary", isOwner: false };
+  globalThis.game = {
+    actors: { get: (id) => (id === "foe-1" ? foe : null) },
+    combat: null,
+    combats: { active: { combatants: [{ actorId: "foe-1", actor: null }] } }
+  };
+  const combat = resolveActiveCombat(globalThis.game);
+  const model = buildTrayModel({ party: null, combat, isGM: true });
+  assert.equal(model.rows.length, 1);
+  assert.equal(model.rows[0].id, "foe-1");
+  assert.equal(actorFromCombatant({ actorId: "foe-1" }, globalThis.game.actors)?.id, "foe-1");
 });
 
 test("world Party group actor is used when Crucible party is unset", () => {

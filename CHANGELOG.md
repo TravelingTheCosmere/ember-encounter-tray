@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Wrap the tray Handlebars part in a single root element so ApplicationV2 can render it.
+- Use the module-relative template path `modules/ember-encounter-tray/templates/party/tray.hbs`.
+- List encounter combatants from actor IDs when the canvas scene is unavailable.
+
 ## 0.1.1
 
 - Keep the tray open when there are no party members or encounter combatants, and show an empty-state message.

@@ -1,4 +1,4 @@
-import { TEMPLATE_ROOT } from "../const.mjs";
+import { TRAY_TEMPLATE } from "../const.mjs";
 import { liveSkillChoices } from "../crucible/snapshot.mjs";
 import { isTrayEnabled, isTrayVisible, setTrayVisible } from "../settings.mjs";
 import {
@@ -12,7 +12,7 @@ import {
 } from "./actions.mjs";
 import { trayLayoutFromEnvironment } from "./layout.mjs";
 import { resolvePartyActor, userOwnsParty } from "./party.mjs";
-import { buildTrayModel } from "./tray-data.mjs";
+import { buildTrayModel, resolveActiveCombat } from "./tray-data.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -35,7 +35,7 @@ export class EncounterTray extends HandlebarsApplicationMixin(ApplicationV2) {
   };
 
   static PARTS = {
-    body: { template: `${TEMPLATE_ROOT}/party/tray.hbs` }
+    body: { template: TRAY_TEMPLATE }
   };
 
   collapsed = false;
@@ -45,7 +45,7 @@ export class EncounterTray extends HandlebarsApplicationMixin(ApplicationV2) {
     const skills = liveSkillChoices(party);
     const model = buildTrayModel({
       party,
-      combat: game.combat ?? null,
+      combat: resolveActiveCombat(game),
       isGM: Boolean(game.user?.isGM),
       userOwnsParty: userOwnsParty(party)
     });
