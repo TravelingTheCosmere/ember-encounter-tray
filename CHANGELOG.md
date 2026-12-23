@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Keep the tray open when there are no party members or encounter combatants, and show an empty-state message.
+- Show the scene-control toggle state whether the tray is open or closed.
+- Read party membership from Crucible's Party group actor (`system.members` / `system.actors`) and from the toolkit party data when present.
+- Match Ember & Crucible Toolkit compatibility: Foundry minimum 14.371, verified 14.
+
 ## 0.1.0
 
 - Port the Party and Encounter Tray from Ember & Crucible Toolkit v0.2.0 into a standalone Foundry VTT v13 module.

@@ -1,9 +1,9 @@
 {
   "name": "ember-encounter-tray",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
-  "description": "Foundry VTT v13 Party and Encounter Tray for Crucible and Ember",
+  "description": "Foundry VTT v14 Party and Encounter Tray for Crucible and Ember",
   "author": "Greywolf Games",
   "license": "MIT",
   "scripts": {

@@ -28,6 +28,9 @@
   <button type="button" data-action="groupSave" data-tooltip="{{localize 'EET.Tray.RequestSave'}}" title="{{localize 'EET.Tray.RequestSave'}}">{{localize "EET.Tray.RequestSave"}}</button>
 </div>
 {{/if}}
+{{#if empty}}
+<p class="eet-tray-empty">{{localize emptyKey}}</p>
+{{/if}}
 <ul class="eet-tray-rows">
   {{#each rows}}
   <li class="eet-tray-row">

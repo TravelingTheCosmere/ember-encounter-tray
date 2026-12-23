@@ -175,18 +175,31 @@ function resolveMemberActor(entry) {
   return actorFromRef(entry.actor) ?? actorFromRef(entry.actorId ?? entry.id ?? entry._id ?? entry.uuid ?? entry);
 }
 
+function toolkitPartySources(party) {
+  const flags = party?.flags?.["ember-crucible-toolkit"] ?? party?.flags?.emberCrucibleToolkit;
+  if (!flags || typeof flags !== "object") return [];
+  return [flags.partyMembers, flags.members, flags.party?.members, flags.party?.actors];
+}
+
 /**
  * Normalize a Crucible group/party actor into live member actors.
+ * Crucible stores membership on system.members as { actorId, quantity } and
+ * prepares system.actors / system.members.actors as the live Actor set.
  */
 export function partyMembers(party) {
   if (!party || typeof party !== "object") return [];
   const seen = new Set();
   const members = [];
+  const crucibleApi = globalThis.game?.crucible ?? globalThis.crucible;
+  const primary = crucibleApi?.getPrimaryParty?.() ?? crucibleApi?.party ?? null;
   const sources = [
-    party.system?.members,
-    party.system?.members?.actors,
     party.system?.actors,
-    party.members
+    party.system?.members?.actors,
+    party.actors,
+    party.system?.members,
+    party.members,
+    primary && (primary === party || primary.id === party.id) ? crucibleApi?.getPrimaryPartyMembers?.() : null,
+    ...toolkitPartySources(party)
   ];
   for (const source of sources) {
     for (const entry of collectionValues(source)) {

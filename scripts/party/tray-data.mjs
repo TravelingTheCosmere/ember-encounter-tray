@@ -61,24 +61,27 @@ export function buildTrayModel({
       rows.push(row);
     }
     return {
-      visible: rows.length > 0,
+      visible: true,
+      empty: rows.length === 0,
+      emptyKey: "EET.Tray.EmptyGM",
       readOnly: false,
       gm: true,
       rows
     };
   }
 
-  if (!party || !userOwnsParty) {
-    return { visible: false, readOnly: true, gm: false, rows: [] };
-  }
-  for (const actor of members) {
-    const row = rowFor(actor, { source: "party", isGM: false });
-    if (!row || seen.has(row.id)) continue;
-    seen.add(row.id);
-    rows.push({ ...row, canControl: false });
+  if (party && userOwnsParty) {
+    for (const actor of members) {
+      const row = rowFor(actor, { source: "party", isGM: false });
+      if (!row || seen.has(row.id)) continue;
+      seen.add(row.id);
+      rows.push({ ...row, canControl: false });
+    }
   }
   return {
-    visible: rows.length > 0,
+    visible: true,
+    empty: rows.length === 0,
+    emptyKey: "EET.Tray.EmptyPlayer",
     readOnly: true,
     gm: false,
     rows

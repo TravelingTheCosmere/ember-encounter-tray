@@ -97,3 +97,9 @@
 .eet-tray.is-readonly .eet-tray-actions {
   display: none;
 }
+
+.eet-tray-empty {
+  margin: 0.5rem 0 0;
+  color: var(--eet-ink-dim);
+  font-size: 0.75rem;
+}
