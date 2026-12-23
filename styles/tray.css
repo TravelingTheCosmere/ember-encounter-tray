@@ -1,0 +1,99 @@
+.eet-tray {
+  --eet-plate: #0b0a13;
+  --eet-plate-2: #141019;
+  --eet-edge: color-mix(in srgb, #cf9356 45%, #3f3128);
+  --eet-ink: #f5eadf;
+  --eet-ink-dim: #9f8475;
+  --eet-well: #1d1724;
+  --eet-live: #cf9356;
+  --eet-health: #d72828;
+  --eet-morale: #7550ff;
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 68;
+  top: 56px;
+  right: 12px;
+  width: min(22rem, calc(100vw - 24px));
+  overflow: auto;
+  padding: 0.5rem;
+  color: var(--eet-ink);
+  font-family: var(--font-sans, "Signika", sans-serif);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  background: var(--eet-plate);
+  border: 1px solid var(--eet-edge);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 80%);
+}
+
+.eet-tray * { box-sizing: border-box; }
+
+.eet-tray.is-collapsed { max-height: none; }
+
+.eet-tray-head,
+.eet-tray-gm,
+.eet-tray-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.eet-tray h2 {
+  margin: 0;
+  font-family: var(--font-serif, "Modesto Condensed", serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.eet-tray-meta {
+  font-size: 0.6875rem;
+}
+
+.eet-tray button {
+  min-height: 1.6rem;
+  padding: 0.15rem 0.4rem;
+  color: var(--eet-ink);
+  background: var(--eet-well);
+  border: 1px solid var(--eet-edge);
+  font: inherit;
+  font-size: 0.6875rem;
+  cursor: pointer;
+}
+
+.eet-tray-rows { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.4rem; }
+.eet-tray-row { display: grid; grid-template-columns: 2.4rem 1fr auto; gap: 0.4rem; align-items: start; }
+.eet-tray-row img { width: 2.4rem; height: 2.4rem; object-fit: cover; background: var(--eet-well); }
+.eet-tray-meta { display: grid; gap: 0.15rem; }
+.eet-tray-bar {
+  display: block;
+  padding: 0 0.25rem;
+  background: linear-gradient(90deg, var(--eet-health) var(--fill), var(--eet-well) var(--fill));
+}
+.eet-tray-bar.morale { background: linear-gradient(90deg, var(--eet-morale) var(--fill), var(--eet-well) var(--fill)); }
+
+.eet-tray-gm input,
+.eet-tray-gm select {
+  max-width: 7rem;
+  color: var(--eet-ink);
+  background: var(--eet-well);
+  border: 1px solid var(--eet-edge);
+  font: inherit;
+  font-size: 0.6875rem;
+}
+
+.eet-tray button:focus-visible,
+.eet-tray :focus-visible,
+.eet-group-prompt button:focus-visible {
+  outline: 2px solid var(--eet-live);
+  outline-offset: 1px;
+}
+
+.eet-group-prompt button {
+  margin: 0.15rem;
+  font-size: 0.75rem;
+}
+
+.eet-tray.is-readonly .eet-tray-gm,
+.eet-tray.is-readonly .eet-tray-actions {
+  display: none;
+}

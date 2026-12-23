@@ -1,0 +1,47 @@
+{
+  "id": "ember-encounter-tray",
+  "title": "Ember Encounter Tray",
+  "description": "Party and Encounter Tray for Crucible and Ember. GM encounter rows, player party strip, group checks, Recover, and Rest.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "authors": [
+    {
+      "name": "Greywolf Games",
+      "url": "https://greywolfgames.net"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/tray.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "crucible",
+        "type": "system",
+        "compatibility": {
+          "minimum": "0.9.0"
+        }
+      }
+    ]
+  },
+  "url": "https://github.com/TravelingTheCosmere/ember-encounter-tray",
+  "manifest": "https://github.com/TravelingTheCosmere/ember-encounter-tray/releases/latest/download/module.json",
+  "download": "https://github.com/TravelingTheCosmere/ember-encounter-tray/releases/latest/download/ember-encounter-tray.zip",
+  "readme": "https://github.com/TravelingTheCosmere/ember-encounter-tray/blob/main/README.md",
+  "bugs": "https://github.com/TravelingTheCosmere/ember-encounter-tray/issues",
+  "license": "LICENSE",
+  "socket": false
+}

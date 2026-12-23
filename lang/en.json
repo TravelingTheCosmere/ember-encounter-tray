@@ -1,0 +1,51 @@
+{
+  "EET": {
+    "Setting": {
+      "Tray": {
+        "Name": "Party and Encounter Tray",
+        "Hint": "Show the party strip for players and the encounter tray for the GM."
+      },
+      "Visible": {
+        "Name": "Show Encounter Tray",
+        "Hint": "Show or hide the tray for this user. The scene control and Shift+T also toggle it."
+      }
+    },
+    "Control": {
+      "Toggle": "Toggle Encounter Tray"
+    },
+    "Keybinding": {
+      "Toggle": {
+        "Name": "Toggle Encounter Tray",
+        "Hint": "Show or hide the Party and Encounter Tray."
+      }
+    },
+    "Party": {
+      "GroupRecover": "Group Recover",
+      "GroupRest": "Group Rest"
+    },
+    "Tray": {
+      "Title": "Encounter Tray",
+      "Party": "Party",
+      "Toggle": "Collapse or expand the tray",
+      "Skill": "Skill",
+      "Save": "Save",
+      "DC": "DC",
+      "RequestSkill": "Request skill",
+      "RequestSave": "Request save",
+      "Target": "Target",
+      "Ping": "Ping",
+      "OpenSheet": "Open actor sheet",
+      "DefenseShort": "DEF",
+      "NeedOwner": "You cannot roll for that actor."
+    },
+    "Resource": {
+      "Health": "Health",
+      "Morale": "Morale"
+    },
+    "Defense": {
+      "Fortitude": "Fortitude",
+      "Reflex": "Reflex",
+      "Willpower": "Willpower"
+    }
+  }
+}
